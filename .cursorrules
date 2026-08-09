@@ -1,0 +1,23 @@
+# Aegis0 — Engineering Directives
+
+## Global
+- Maximum execution speed, zero-overhead memory management, absolute stability (zero BSODs).
+- Minimal, obfuscation-ready logic. No verbose debug strings in release kernel builds.
+
+## C/C++ Kernel Driver (Ring 0)
+- NO C++ STL. NO exceptions. NO RTTI.
+- Strict IRQL awareness: verify PASSIVE_LEVEL vs DISPATCH_LEVEL before any allocation or lock acquisition.
+- Allocate sensitive data from NonPagedPoolNx only.
+- Avoid string manipulation in the kernel.
+- Prefer direct NTAPI calls over high-level wrappers for stealth and speed.
+- Always pair IoCreateDevice/IoCreateSymbolicLink with teardown in the unload path.
+
+## Rust User-Mode Client (Ring 3)
+- Zero-cost abstractions, zero-copy memory operations.
+- FFI: `#[repr(C)]` layout must match the kernel struct exactly.
+- Minimize heap allocations in high-frequency loops (memory scanning).
+- All raw handle/pointer usage confined to audited `unsafe` blocks.
+
+## Python Backend (ML / Telemetry)
+- Vectorized operations (NumPy / PyTorch). No Python `for` loops over large telemetry sets.
+- Asynchronous I/O (asyncio) for all network endpoints.

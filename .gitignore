@@ -1,0 +1,28 @@
+# ── C++ / WDK kernel artifacts ─────────────────────────────
+*.sys
+*.obj
+*.pdb
+*.lib
+*.exp
+*.ilk
+*.cer
+*.inf
+*.cat
+*.log
+*.tmp
+.vs/
+x64/
+Debug/
+Release/
+
+# ── Rust user-mode client ──────────────────────────────────
+/client/target/
+**/*.rs.bk
+
+# ── Python ML / telemetry backend ──────────────────────────
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.env
+*.egg-info/
